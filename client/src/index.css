@@ -1,0 +1,226 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f5f5f5;
+  --bg-muted: rgba(255, 255, 255, 0.78);
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --border: rgba(17, 17, 17, 0.1);
+  --text: #111111;
+  --text-soft: #525252;
+  --accent: #111111;
+  --accent-2: #3f3f46;
+  --shell-max: 80rem;
+  --shell-padding: 0.875rem;
+  --card-radius: 1.5rem;
+  --card-radius-strong: 1.75rem;
+  --control-padding-x: 0.875rem;
+  --control-padding-y: 0.6875rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #090909;
+  --bg-muted: rgba(18, 18, 18, 0.74);
+  --surface: rgba(17, 17, 17, 0.84);
+  --surface-strong: rgba(12, 12, 12, 0.94);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f5f5f5;
+  --text-soft: #a3a3a3;
+  --accent: #f5f5f5;
+  --accent-2: #d4d4d8;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 14px;
+  overflow-x: hidden;
+}
+
+@media (min-width: 480px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  :root {
+    --shell-padding: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  :root {
+    --shell-padding: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  @apply min-h-screen font-sans antialiased;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.42), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 16%),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.025) 1px, transparent 1px),
+    linear-gradient(rgba(17, 17, 17, 0.025) 1px, transparent 1px),
+    var(--bg);
+  background-size: auto, auto, 32px 32px, 32px 32px, auto;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+#root {
+  @apply min-h-screen;
+  overflow-x: hidden;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+main,
+section,
+article,
+aside {
+  min-width: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    @apply outline-none;
+    min-width: 0;
+  }
+}
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--shell-max);
+    padding-inline: var(--shell-padding);
+  }
+
+  .card {
+    @apply border backdrop-blur-lg;
+    background: var(--surface);
+    border-color: var(--border);
+    border-radius: var(--card-radius);
+  }
+
+  .card-strong {
+    @apply border backdrop-blur-lg;
+    background: var(--surface-strong);
+    border-color: var(--border);
+    border-radius: var(--card-radius-strong);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-[0.875rem] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    min-height: 2.625rem;
+    padding: var(--control-padding-y) var(--control-padding-x);
+  }
+
+  .btn-primary {
+    @apply btn shadow-glow;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #ffffff;
+  }
+
+  .dark .btn-primary {
+    color: #111111;
+  }
+
+  .btn-secondary {
+    @apply btn border;
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .input {
+    @apply w-full rounded-xl border text-[0.9375rem];
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+    min-height: 2.625rem;
+    padding: var(--control-padding-y) var(--control-padding-x);
+  }
+
+  .muted {
+    color: var(--text-soft);
+  }
+
+  .section-title {
+    font-size: clamp(1.625rem, 2vw + 1rem, 2.5rem);
+    line-height: 1.08;
+  }
+
+  .section-stack {
+    @apply space-y-5 sm:space-y-6;
+  }
+
+  .page-grid {
+    @apply grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] xl:gap-5;
+  }
+}
